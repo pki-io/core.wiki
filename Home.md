@@ -11,7 +11,7 @@
 * Comms secured by TLS (with PFS)?
 * Authentication and authorization using encryption and signing keys separate to any CA keys. Also includes separation of signing and encryption.
 
-### Data formats
+### Data formats?
 
 * JSON
 * YAML
