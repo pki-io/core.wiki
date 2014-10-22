@@ -36,6 +36,12 @@ CRUD on
 
 ## Threat Modelling
 
+* Attack on pairing
+* Attack on new server
+* Attack on existing server
+* Compromised API service
+* Compromised Admin
+
 ## Language
 
 Discussion around possible implementation languages.
