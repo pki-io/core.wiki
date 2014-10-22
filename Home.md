@@ -18,4 +18,6 @@ Discussion around possible implementation languages.
 * Other?
 
 # People
-* zeroXten
+* zeroXten - Sysadmin that codes ("devops"). Mostly does stuff in Ruby and bash, has worked with PHP, Perl, Python and other stuff before.
+* voteblake - TODO
+* thanasisk - TODO
