@@ -59,6 +59,7 @@ Pros and cons compared to alternatives? What do they do well, what needs to be b
 * [EJBCA](http://www.ejbca.org/)
 * Configuration Management (e.g. Puppet, Chef, Ansible, Salt)
 * Custom PKI
+* https://sslmate.com/
 
 # People
 * zeroXten - Sysadmin that codes ("devops"). Mostly does stuff in Ruby and bash, has worked with PHP, Perl, Python and other stuff before. Timezone is GMT.
