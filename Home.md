@@ -1,4 +1,9 @@
 # Road Map
+1. Get feedback from community
+2. Solidify and document architecture
+3. Threat modelling
+4. Decide on an language and other implementation details
+5. Code, test, release. Repeat.
 
 # Design Notes
 
