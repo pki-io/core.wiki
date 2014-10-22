@@ -53,6 +53,13 @@ Discussion around possible implementation languages.
 * Rust
 * Other?
 
+# Alternatives
+Pros and cons compared to alternatives? What do they do well, what needs to be better?
+
+* [EJBCA](http://www.ejbca.org/)
+* Configuration Management (e.g. Puppet, Chef, Ansible, Salt)
+* Custom PKI
+
 # People
 * zeroXten - Sysadmin that codes ("devops"). Mostly does stuff in Ruby and bash, has worked with PHP, Perl, Python and other stuff before. Timezone is GMT.
 * voteblake - TODO
