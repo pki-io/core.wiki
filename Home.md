@@ -1,8 +1,8 @@
 # Road Map
 
-1. Get feedback from community. Solidify and document architecture. Threat modelling. Repeat.
-2. Decide on an language and other implementation details
-3. Code, test, release. Repeat.
+1. Complete Design and Security Model documents
+2. Choose implementation language
+3. First release
 
 # Community / Development
 
