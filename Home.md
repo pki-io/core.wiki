@@ -105,7 +105,7 @@ Use external SCEP and OCSP services along with API plugins.
 
 ### Overview
 
-![Architecture Overivew](architecture_overview_1.png)
+![Architecture Overivew](https://raw.githubusercontent.com/wiki/pki-io/pki.io/architecture_overview_1.png)
 
 ### Data formats?
 
