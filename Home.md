@@ -1,8 +1,17 @@
 # Road Map
 
-1. Get feedback from community. Solidify and document architecture. Threat modelling. Repeat.
-2. Decide on an language and other implementation details
-3. Code, test, release. Repeat.
+1. Complete Design and Security Model documents
+2. Choose implementation language
+3. First release
+
+# Community / Development
+
+Options for working together, communicating etc.
+
+* Trello - https://trello.com/b/SopVsLeb/pki-io
+* Google Groups - https://groups.google.com/forum/#!forum/pki_io
+* IRC - #pki.io on Freenode
+* This wiki
 
 # Design Notes
 
@@ -130,7 +139,7 @@ Discussion around possible implementation languages.
 
 # Alternatives
 
-Pros and cons compared to alternatives? What do they do well, what needs to be better?
+Pros and cons compared to alternatives? What do they do well, what can we do better?
 
 * [EJBCA](http://www.ejbca.org/)
 * Configuration Management (e.g. Puppet, Chef, Ansible, Salt)
