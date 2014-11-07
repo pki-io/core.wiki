@@ -4,6 +4,7 @@
 
 ### Problems
 
+* Incomplete
 * Lots and lots of calls and signature verifications. Trying to be paranoid for now.
 * This spec is badly formatted and inconsistent
 * Steps might be missing
