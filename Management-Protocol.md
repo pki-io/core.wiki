@@ -11,13 +11,13 @@ JSON object with the following fields
 Example:
 
     {
-      'scope': 'pki.io'
-      'version': 1,
-      'type': 'test-message',
-      'options': {
-        'expires': '2014-12-10 00:00:00'
+      "scope": "pki.io"
+      "version": 1,
+      "type": "test-message",
+      "options": {
+        "expires": "2014-12-10 00:00:00"
       },
-      'body': 'This is a test'
+      "body": "This is a test"
     }
 
 ## pki.io documents
@@ -25,22 +25,22 @@ Example:
 ### Signed pairing document
 
     {
-      'scope': 'pki.io',
-      'version': 1,
-      'type': 'pairing-document',
-      'options': {
-        'source': '123',
-        'signature_mode': 'rsa',
-        'signature': 'abc'
+      "scope": "pki.io",
+      "version": 1,
+      "type": "pairing-document",
+      "options": {
+        "source": "123",
+        "signature_mode": "rsa",
+        "signature": "abc"
       },
-      'body': {
-        'tags': [ .. ],
-        'pairing-id': 'xxx',
-        'pairing-key': 'yyy'
+      "body": {
+        "tags": [ .. ],
+        "pairing-id": "xxx",
+        "pairing-key": "yyy"
       }
     }
 
-type: 'pairing-document'
+type: "pairing-document"
 
 *options*
 
@@ -57,26 +57,26 @@ type: 'pairing-document'
 ### Encrypted pairing container document
 
     {
-      'scope': 'pki.io',
-      'version': 1,
-      'type': 'pairing-container',
-      'options': {
-        'encryption_mode': 'aes-cbc-128',
-        'encryption_iv': 'xxx',
-        'destination': [
-          'dest1', 'dest2', 'dest3'
+      "scope": "pki.io",
+      "version": 1,
+      "type": "pairing-container",
+      "options": {
+        "encryption_mode": "aes-cbc-128",
+        "encryption_iv": "xxx",
+        "destination": [
+          "dest1", "dest2", "dest3"
         ],
-        'encryption_keys': [
-          'key1', 'key2', 'key3'
+        "encryption_keys": [
+          "key1", "key2", "key3"
         ],
-        'source': '123',
-        'signature_mode': 'rsa',
-        'signature': 'abc'
+        "source": "123",
+        "signature_mode": "rsa",
+        "signature": "abc"
       },
-      'body': 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx=='
+      "body": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx=="
     }
 
-type: 'pairing-container',
+type: "pairing-container",
 
 *options*
 
