@@ -44,9 +44,9 @@ type: "pairing-document"
 
 **options**
 
-* source: required, source ID
+* source: required, source entity ID
 * signature: required, pairing-document must be signed
-* signature_mdoe: required
+* signature_mode: required
 
 **body**
 
