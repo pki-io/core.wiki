@@ -42,13 +42,13 @@ Example:
 
 type: "pairing-document"
 
-*options*
+**options**
 
 * source: required, source ID
 * signature: required, pairing-document must be signed
 * signature_mdoe: required
 
-*body*
+**body**
 
 * tags: required, array of tag strings (can be empty)
 * pairing-id: required, string of pairing id
@@ -78,7 +78,7 @@ type: "pairing-document"
 
 type: "pairing-container",
 
-*options*
+**options**
 
 * encryption_mode: required, string specifying encryption mode
 * encryption_iv: required, base64 encoded IV
@@ -88,7 +88,7 @@ type: "pairing-container",
 * signature: required, pairing-document must be signed
 * signature_mdoe: required
 
-*body*
+**body**
 
 * string containing encrypted pairing document
 
