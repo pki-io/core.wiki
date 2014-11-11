@@ -40,9 +40,42 @@
 
 This is following the flow diagram on http://pki.io
 
-## 0a - Create CA
+## 0a - Create CA (unchained)
 
-## 0b - Create pairing key
+### 1 - admin
+
+Given:
+
+* NAME
+* TAGS
+
+Steps:
+
+1. Generate self-signed root CA
+2. Read TAGS
+3. Add cert, private key and tags to document
+4. Encrypt and Sign document
+5. Upload document
+
+## 0b - Create Signing Cert (chained)
+
+### 1 - admin
+
+Given:
+
+* NAME
+* TAGS
+* Parent cert and key
+
+Steps:
+
+1. Generate CSR
+2. Sign with parent key
+3. Add cert, private key and tags to document
+4. Encrypt and sign document
+5. Upload document
+
+## 0c - Create pairing key
 
 ### 1 - admin
 
