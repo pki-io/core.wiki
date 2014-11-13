@@ -168,7 +168,7 @@ type: "pairing-container",
 
 * string containing encrypted pairing-document
 
-# Client registration document
+### Client registration document
 
     {
       "scope": "pki.io",
@@ -200,7 +200,7 @@ type: "client-registration-document"
 * public-signing-key: required, base64 encoded public signing RSA key
 * public-encryption-key: required, base64 encoded public encryption RSA key
 
-# Client document
+### Client document
 
     {
       "scope": "pki.io",
