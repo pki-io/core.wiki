@@ -5,8 +5,8 @@ JSON object with the following fields
 * scope: required, string containing the general scope of the document
 * version: required, integer version number
 * type: required, string containing document type
-* options: optional, string, array or hash of additional document metadata
-* body: optional, string, array or hash of document body
+* options: required, string, array or hash of additional document metadata
+* body: required, string, array or hash of document body
 
 Example:
 
@@ -20,13 +20,208 @@ Example:
       "body": "This is a test"
     }
 
-## pki.io documents
+# Protocol Functions
 
-**Notes**
+## Verify document
 
-* container - A container document is an informal term used to describe a document containing another document. A container can also contain another container
-* signatures - Signatures **must** be taken on all the whole, complete document with the exception of the signature field
-* encryption - Encrypted payloads must be set as the string body of a container document
+Given a basic protocol document such as:
+
+    {
+      "scope": "pki.io",
+      "version": 1,
+      "type": "test-message",
+      "options": "",
+      "body": ""
+    }
+
+1. Read version, abort if it is missing
+2. Verify version is an integer or abort
+3. Verify version is known or abort
+
+For version 1
+
+1. Read scope, abort if it is missing
+2. Verify scope is known or abort
+3. Read type, abort if it is missing
+4. Verify type is known or abort
+5. Read options, abort if it is missing
+6. Verify options is a string, array or hash, else abort
+7. Read body, abort if it is missing
+8. Verify body is a string, array or hash, else abort
+
+Further options and body validations will depend on type.
+
+## Sign document
+
+Given a document and signing mode such as "sha256+rsa":
+
+    {
+      "scope": "pki.io",
+      "version": 1,
+      "type": "test-message",
+      "options": "",
+      "body": ""
+    }
+
+Add the signature mode to the options:
+
+    {
+      "scope": "pki.io",
+      "version": 1,
+      "type": "test-message",
+      "options": {
+        "signature_mode": "sha256+rsa"
+      },
+      "body": ""
+    }
+
+The JSON must then be minimised by removing superfluous whitespace and new lines:
+
+    {"scope":"pki.io","version":1,"type":"test-message","options":{"signature_mode":"sha256+rsa"},"body":""}
+
+Generate a base64 encoded signature on the above string using the specified signature mode:
+
+    XliZj8WmA8DFxAfXK3IbwXtYZ5rnm5epvp/qBcsgSpmB+qRwj79qv513B9lR\nSRSmrtO6cnHYimZs/3fDaX/hE3nxFaM1DaUowj9Dh0D5idoqfpQzdupE4MxM\nV36VPVF+b9ZjUTDa9Wn3UiOD/tZgHc1VWl6yQHGIO4PBpf/TjvCCRIJGzdi4\nbLoz3qJK42oT5WpnjLFD2EBMlZQqNcd88OFH8whN0yht1CClG5l96M7W0dhJ\naywHWwO0Y5iF9UiMlNG5jGCnuM6skhgQoWjtknLvpA0Cx8fHx1SAMzBnh9vl\nVyKZrLBGSt5nAe976mN3BxZxbUvhMT3ku/vmNUbciw==
+
+Add the signature to the document:
+
+    {
+      "scope": "pki.io",
+      "version": 1,
+      "type": "test-message",
+      "options": {
+        "signature_mode": "sha256+rsa"
+        "signature": "XliZj8WmA8DFxAfXK3IbwXtYZ5rnm5epvp/qBcsgSpmB+qRwj79qv513B9lR\nSRSmrtO6cnHYimZs/3fDaX/hE3nxFaM1DaUowj9Dh0D5idoqfpQzdupE4MxM\nV36VPVF+b9ZjUTDa9Wn3UiOD/tZgHc1VWl6yQHGIO4PBpf/TjvCCRIJGzdi4\nbLoz3qJK42oT5WpnjLFD2EBMlZQqNcd88OFH8whN0yht1CClG5l96M7W0dhJ\naywHWwO0Y5iF9UiMlNG5jGCnuM6skhgQoWjtknLvpA0Cx8fHx1SAMzBnh9vl\nVyKZrLBGSt5nAe976mN3BxZxbUvhMT3ku/vmNUbciw=="
+      },
+      "body": ""
+    }
+
+
+## Verify signed document
+
+Given a signed document such as:
+
+    {
+      "scope": "pki.io",
+      "version": 1,
+      "type": "test-message",
+      "options": {
+        "signature_mode": "sha256+rsa"
+        "signature": "XliZj8WmA8DFxAfXK3IbwXtYZ5rnm5epvp/qBcsgSpmB+qRwj79qv513B9lR\nSRSmrtO6cnHYimZs/3fDaX/hE3nxFaM1DaUowj9Dh0D5idoqfpQzdupE4MxM\nV36VPVF+b9ZjUTDa9Wn3UiOD/tZgHc1VWl6yQHGIO4PBpf/TjvCCRIJGzdi4\nbLoz3qJK42oT5WpnjLFD2EBMlZQqNcd88OFH8whN0yht1CClG5l96M7W0dhJ\naywHWwO0Y5iF9UiMlNG5jGCnuM6skhgQoWjtknLvpA0Cx8fHx1SAMzBnh9vl\nVyKZrLBGSt5nAe976mN3BxZxbUvhMT3ku/vmNUbciw=="
+      },
+      "body": ""
+    }
+
+Read the mode, in this case "sha256+rsa"
+
+Extract the signature:
+
+    XliZj8WmA8DFxAfXK3IbwXtYZ5rnm5epvp/qBcsgSpmB+qRwj79qv513B9lR\nSRSmrtO6cnHYimZs/3fDaX/hE3nxFaM1DaUowj9Dh0D5idoqfpQzdupE4MxM\nV36VPVF+b9ZjUTDa9Wn3UiOD/tZgHc1VWl6yQHGIO4PBpf/TjvCCRIJGzdi4\nbLoz3qJK42oT5WpnjLFD2EBMlZQqNcd88OFH8whN0yht1CClG5l96M7W0dhJ\naywHWwO0Y5iF9UiMlNG5jGCnuM6skhgQoWjtknLvpA0Cx8fHx1SAMzBnh9vl\nVyKZrLBGSt5nAe976mN3BxZxbUvhMT3ku/vmNUbciw==
+
+And remove the signature field:
+
+    {
+      "scope": "pki.io",
+      "version": 1,
+      "type": "test-message",
+      "options": {
+        "signature_mode": "sha256+rsa"
+      },
+      "body": ""
+    }
+
+The JSON must then be minimised by removing superfluous whitespace and new lines:
+
+    {"scope":"pki.io","version":1,"type":"test-message","options":{"signature_mode":"sha256+rsa"},"body":""}
+
+Verify the above string using the base64 decoded signature extracted above.
+
+If valid, verify the document.
+
+## Encrypt document
+
+Given a document and encryption mode such as "aes-cbc-256+rsa":
+
+    {
+      "scope": "pki.io",
+      "version": 1,
+      "type": "test-message",
+      "options": "",
+      "body": ""
+    }
+
+Generate the required inputs for the symmetric algorithm, in this case a 256 bit key and 128 bit IV.
+
+The JSON must then be minimised by removing superfluous whitespace and new lines:
+
+    {"scope":"pki.io","version":1,"type":"test-message","options":"","body":""}
+
+Encrypt the JSON using the symmetric algorithm and base64 encode:
+
+    aaaaaaaaaaaaaaaaaaaaaa==
+
+Create a container document and add the encryption mode and base64 encoded inputs to the options. Set the body to the encrypted base64 data above:
+
+    {
+      "scope": "pki.io",
+      "version": 1,
+      "type": "test-message",
+      "options": {
+        "encryption_mode": "aes-cbc-256+rsa",
+        "encryption_iv": "xxxxxxxxxxxxxxxxxxxxx=="
+      }
+      "body": "aaaaaaaaaaaaaaaaaaaaa=="
+    }
+
+For each recipient, encrypt the symmetric key using the recipient public key and add base64 encoded values to a keys hash under options.
+
+    {
+      "scope": "pki.io",
+      "version": 1,
+      "type": "test-message",
+      "options": {
+        "encryption_mode": "aes-cbc-256+rsa",
+        "encryption_iv": "xxxxxxxxxxxxxxxxxxxxx=="
+        "keys": {
+          "recipient_id_1": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb==",
+          "recipient_id_2": "ccccccccccccccccccccccccccccccccccccc==",
+          ...
+        }
+      }
+      "body": "aaaaaaaaaaaaaaaaaaaaa=="
+    }
+
+The above container document **MUST** then be signed.
+
+## Decrypt document
+
+Given a signed and encrypted document, verify the signature then verify the document to give:
+
+    {
+      "scope": "pki.io",
+      "version": 1,
+      "type": "test-message",
+      "options": {
+        "encryption_mode": "aes-cbc-256+rsa",
+        "encryption_iv": "xxxxxxxxxxxxxxxxxxxxx=="
+        "keys": {
+          "recipient_id_1": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb==",
+          "recipient_id_2": "ccccccccccccccccccccccccccccccccccccc==",
+          ...
+        }
+      }
+      "body": "aaaaaaaaaaaaaaaaaaaaa=="
+    }
+
+Read the encryption mode, then the appropriate key for the recipient and use the private key to decrypt the symmetric key.
+
+Read the remaining base64 decoded symmetric algorithm inputs, in this case the IV.
+
+Use the symmetric algorithm and inputs to decrypt the base64 decoded body:
+
+    {"scope":"pki.io","version":1,"type":"test-message","options":"","body":""}
+
+# pki.io documents
 
 ### CA document
 
@@ -36,7 +231,7 @@ Example:
       "type": "ca-document",
       "options": {
         "source": "123",
-        "signature_mode": "rsa",
+        "signature_mode": "sha256+rsa",
         "signature": "abc"
       },
       "body": {
@@ -46,7 +241,7 @@ Example:
       }
     }
 
-type: "ca-document"
+**type**: "ca-document"
 
 **options**
 
@@ -60,29 +255,31 @@ type: "ca-document"
 * certificate: required, base64 encoded X.509 certificate
 * private-key: required, base64 encoded RSA private key
 
-## CA container document
+### CA container document
 
     {
       "scope": "pki.io",
       "version": 1,
       "type": "ca-container",
       "options": {
-        "encryption_mode": "aes-cbc-128",
+        "encryption_mode": "aes-cbc-256+rsa",
         "encryption_iv": "xxx",
         "destination": [
           "dest1", "dest2", "dest3"
         ],
-        "encryption_keys": [
-          "key1", "key2", "key3"
-        ],
+        "encryption_keys": {
+          "dest1": "key1",
+          "dest2": "key2",
+          "dest3": "key3"
+        },
         "source": "123",
-        "signature_mode": "rsa",
+        "signature_mode": "sha256+rsa",
         "signature": "abc"
       },
       "body": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx=="
     }
 
-type: "ca-container",
+**type**: "ca-container"
 
 **options**
 
@@ -106,7 +303,7 @@ type: "ca-container",
       "type": "pairing-document",
       "options": {
         "source": "123",
-        "signature_mode": "rsa",
+        "signature_mode": "sha256+rsa",
         "signature": "abc"
       },
       "body": {
@@ -116,7 +313,7 @@ type: "ca-container",
       }
     }
 
-type: "pairing-document"
+**type**: "pairing-document"
 
 **options**
 
@@ -137,22 +334,24 @@ type: "pairing-document"
       "version": 1,
       "type": "pairing-container",
       "options": {
-        "encryption_mode": "aes-cbc-128",
+        "encryption_mode": "aes-cbc-256+rsa",
         "encryption_iv": "xxx",
         "destination": [
           "dest1", "dest2", "dest3"
         ],
-        "encryption_keys": [
-          "key1", "key2", "key3"
-        ],
+        "encryption_keys": {
+          "dest1": "key1",
+          "dest2": "key2",
+          "dest3": "key3"
+        },
         "source": "123",
-        "signature_mode": "rsa",
+        "signature_mode": "sha256+rsa",
         "signature": "abc"
       },
       "body": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx=="
     }
 
-type: "pairing-container",
+**type**: "pairing-container",
 
 **options**
 
@@ -186,7 +385,7 @@ type: "pairing-container",
       }
     }
 
-type: "client-registration-document"
+**type**: "client-registration-document"
 
 **options**
 
@@ -208,7 +407,7 @@ type: "client-registration-document"
       "type": "client-document",
       "options": {
         "source": "123",
-        "signature_mode": "rsa",
+        "signature_mode": "sha256+rsa",
         "signature": "abc"
       },
       "body": {
@@ -219,7 +418,7 @@ type: "client-registration-document"
       }
     }
 
-type: "client-document"
+**type**: "client-document"
 
 **options**
 
@@ -234,27 +433,9 @@ type: "client-document"
 * public-signing-key: required, base64 encoded public signing RSA key
 * public-encryption-key: required, base64 encoded public encryption RSA key
 
-# Protocol Functions
+### CSR document
 
-## Verify document
-
-Given a basic protocol document such as:
-
-{
-  "scope": "pki.io",
-  "version": 1,
-  "type": "test-message",
-}
-
-## Sign document
-
-
-## Verify signed document
-
-
-## Encrypt document
-
-## Decrypt document
+### Certificate document
 
 # Protocol Flows
 
