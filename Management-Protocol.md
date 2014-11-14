@@ -158,7 +158,7 @@ The JSON must then be minimised by removing superfluous whitespace and new lines
 
 Encrypt the JSON using the symmetric algorithm and base64 encode:
 
-    aaaaaaaaaaaaaaaaaaaaaa==
+    1gHUvtEFhIRxE8ac/kid+QZvzbZAvsAm5W23Ri4ofElHiSMkaXoR2hMJG9HQ\nWI2K1Tct2jTuca27mzgB3N+SkN+Cg8hKZHK3GMQZvPToFU3lIHy0AXLh2fVO\nyrgJw7pX
 
 Create a container document and add the encryption mode and base64 encoded inputs to the options. Set the body to the encrypted base64 data above:
 
@@ -168,9 +168,9 @@ Create a container document and add the encryption mode and base64 encoded input
       "type": "test-message",
       "options": {
         "encryption_mode": "aes-cbc-256+rsa",
-        "encryption_iv": "xxxxxxxxxxxxxxxxxxxxx=="
+        "encryption_iv": "dABcpT1TSAuDz9sXXLK4Qw=="
       }
-      "body": "aaaaaaaaaaaaaaaaaaaaa=="
+      "body": "1gHUvtEFhIRxE8ac/kid+QZvzbZAvsAm5W23Ri4ofElHiSMkaXoR2hMJG9HQ\nWI2K1Tct2jTuca27mzgB3N+SkN+Cg8hKZHK3GMQZvPToFU3lIHy0AXLh2fVO\nyrgJw7pX"
     }
 
 For each recipient, encrypt the symmetric key using the recipient public key and add base64 encoded values to a keys hash under options.
@@ -181,14 +181,14 @@ For each recipient, encrypt the symmetric key using the recipient public key and
       "type": "test-message",
       "options": {
         "encryption_mode": "aes-cbc-256+rsa",
-        "encryption_iv": "xxxxxxxxxxxxxxxxxxxxx=="
+        "encryption_iv": "dABcpT1TSAuDz9sXXLK4Qw==",
         "keys": {
-          "recipient_id_1": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb==",
-          "recipient_id_2": "ccccccccccccccccccccccccccccccccccccc==",
+          "recipient_id_1": "WMEDGzrj420/MANW7e4krZLdmmIFOox6QHyxb80xjs1QM+7Ov+GsMS0MGiCP\nKcph1BtHPKO8Sm4zfRt+C0k5i+3GG9wtFOBVgjhJ7eXTlwqwfpiRoGzouO5P\ntUkTgOgh6ZZYGhOFBiQeS6mQSNOFEtOpA0NQamQ0/K1TeDB0veBk8v5lEkAJ\nVctt9ECcYEze6sEEdJWe0Fz5Q959nSt/hRYtLDXBW//KE2b3H/q53GPxDf70\n3chvAlSUp/5/TfscRAyPPB4uF3XXSb1dVtLQs2Zkbfk8WDC37tVvcBR82Jma\n35zadxidzwJwQth5LDQHlgsGF+GCLJ/T7uX6hVScxg==",
+          "recipient_id_2": "dL4K3KTAcDX6wpBIP+ZfT6pzs2Rv3oXv3TsH9TvBy+YFasmTevJpLazx2GqV\neXY3mNPMMOv68Ux7jJHY8pRyLG5sEMvYB+pHGZfR6PjjyFoXmXCWouV6TlAz\nNACe6L4mjMBxL7U8j88aWMNyWK84pDrgAkk9/yFmutEQaOYmPYUoX0ZGP0W1\n89t5PAprTqVVkE3ggvwImq5TN1D0s3n1qq0t6E4M4ARRv1LXNT5Lo/6nu3wI\nWduUmQ7X93b9REHUMfLt1pc3E6VqKzPSXq3HcfIX7KUeG5Mse6ihVPqDMtqM\nt9t+TE1lCgQd1YiU1b/uSHeF/tQovwWWC4qXRM2wIg==",
           ...
         }
       }
-      "body": "aaaaaaaaaaaaaaaaaaaaa=="
+      "body": "1gHUvtEFhIRxE8ac/kid+QZvzbZAvsAm5W23Ri4ofElHiSMkaXoR2hMJG9HQ\nWI2K1Tct2jTuca27mzgB3N+SkN+Cg8hKZHK3GMQZvPToFU3lIHy0AXLh2fVO\nyrgJw7pX"
     }
 
 The above container document **MUST** then be signed.
@@ -203,14 +203,14 @@ Given a signed and encrypted document, verify the signature then verify the docu
       "type": "test-message",
       "options": {
         "encryption_mode": "aes-cbc-256+rsa",
-        "encryption_iv": "xxxxxxxxxxxxxxxxxxxxx=="
+        "encryption_iv": "dABcpT1TSAuDz9sXXLK4Qw==",
         "keys": {
-          "recipient_id_1": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb==",
-          "recipient_id_2": "ccccccccccccccccccccccccccccccccccccc==",
+          "recipient_id_1": "WMEDGzrj420/MANW7e4krZLdmmIFOox6QHyxb80xjs1QM+7Ov+GsMS0MGiCP\nKcph1BtHPKO8Sm4zfRt+C0k5i+3GG9wtFOBVgjhJ7eXTlwqwfpiRoGzouO5P\ntUkTgOgh6ZZYGhOFBiQeS6mQSNOFEtOpA0NQamQ0/K1TeDB0veBk8v5lEkAJ\nVctt9ECcYEze6sEEdJWe0Fz5Q959nSt/hRYtLDXBW//KE2b3H/q53GPxDf70\n3chvAlSUp/5/TfscRAyPPB4uF3XXSb1dVtLQs2Zkbfk8WDC37tVvcBR82Jma\n35zadxidzwJwQth5LDQHlgsGF+GCLJ/T7uX6hVScxg==",
+          "recipient_id_2": "dL4K3KTAcDX6wpBIP+ZfT6pzs2Rv3oXv3TsH9TvBy+YFasmTevJpLazx2GqV\neXY3mNPMMOv68Ux7jJHY8pRyLG5sEMvYB+pHGZfR6PjjyFoXmXCWouV6TlAz\nNACe6L4mjMBxL7U8j88aWMNyWK84pDrgAkk9/yFmutEQaOYmPYUoX0ZGP0W1\n89t5PAprTqVVkE3ggvwImq5TN1D0s3n1qq0t6E4M4ARRv1LXNT5Lo/6nu3wI\nWduUmQ7X93b9REHUMfLt1pc3E6VqKzPSXq3HcfIX7KUeG5Mse6ihVPqDMtqM\nt9t+TE1lCgQd1YiU1b/uSHeF/tQovwWWC4qXRM2wIg==",
           ...
         }
       }
-      "body": "aaaaaaaaaaaaaaaaaaaaa=="
+      "body": "1gHUvtEFhIRxE8ac/kid+QZvzbZAvsAm5W23Ri4ofElHiSMkaXoR2hMJG9HQ\nWI2K1Tct2jTuca27mzgB3N+SkN+Cg8hKZHK3GMQZvPToFU3lIHy0AXLh2fVO\nyrgJw7pX"
     }
 
 Read the encryption mode, then the appropriate key for the recipient and use the private key to decrypt the symmetric key.
@@ -516,9 +516,3 @@ Use the symmetric algorithm and inputs to decrypt the base64 decoded body:
 ## Sign CSRs
 
 ![Sign CSRs](https://raw.githubusercontent.com/wiki/pki-io/pki.io/images/sign_csrs.png)
-
-
-
-
-
-
