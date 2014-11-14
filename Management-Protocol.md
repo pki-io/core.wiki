@@ -435,7 +435,63 @@ Use the symmetric algorithm and inputs to decrypt the base64 decoded body:
 
 ### CSR document
 
+    {
+      "scope": "pki.io",
+      "version": 1,
+      "type": "csr-document",
+      "options": {
+        "source": "123",
+        "signature_mode": "sha256+rsa",
+        "signature": "abc"
+      },
+      "body": {
+        "csr_id": "xxx",
+        "csr": "aaaaaaaaaa=="
+      }
+    }
+
+**type**: "csr-document"
+
+**options**
+
+* source: required, client source ID
+* signature: required, csr-document must be signed
+* signature_mode: required
+
+**body**
+
+* csr_id: required, string containing an ID linking a CSR to its private key
+* csr: required, string containing base64 encoded X.509 CSR
+
 ### Certificate document
+
+    {
+      "scope": "pki.io",
+      "version": 1,
+      "type": "certificate-document",
+      "options": {
+        "source": "123",
+        "signature_mode": "sha256+rsa",
+        "signature": "abc"
+      },
+      "body": {
+        "certificate_id": "xxx",
+        "certificate": "bbbbbbbbbbbb=="
+      }
+    }
+
+**type**: "certificate-document"
+
+**options**
+
+* source: required, ORG source ID
+* signature: required, certificate-document must be signed
+* signature_mode: required
+
+**body**
+
+* certificate_id: required, string containing an ID linking to the CSR and private key
+* certificate: required, string containing base64 encoded X.509 certificate
 
 # Protocol Flows
 
