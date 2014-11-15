@@ -521,3 +521,15 @@ Use the symmetric algorithm and inputs to decrypt the base64 decoded body:
 
 ![Document Flows](https://raw.githubusercontent.com/wiki/pki-io/pki.io/images/document_flows.png)
 
+Description is roughly:
+
+1. Admin stores CA Container for later. All admins can read and write. Everyone else no access.
+2. Admin stores Pairing Container for later. All admins can read and write. Everyone else no access.
+3. Client puts Registration Document in a queue for Org. An admin picks up request later. Client write, admin read.
+4. Admin puts Client Document in a queue for Client. The client picks up later. Admin write, client read.
+5. Client stores Client Document for later. Client can read write, everyone else read only.
+6. Client stores CSR Document for later in a queue. Admin "pops" a document off. Client can read and write, admin can
+'pop'. A pop means the document is unavailable to anyone else (read and delete).
+7. Admin reads Client Document. Client read write, everyone else read.
+8. Admin reads CA Container. Only admins can read and write.
+9. Admin puts Certificate Document on a queue for client to read later. Admin write, client read.
