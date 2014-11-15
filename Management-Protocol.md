@@ -533,3 +533,15 @@ Description is roughly:
 7. Admin reads Client Document. Client read write, everyone else read.
 8. Admin reads CA Container. Only admins can read and write.
 9. Admin puts Certificate Document on a queue for client to read later. Admin write, client read.
+
+Hmmm
+
+    What                Source      Owner         Source Perms      Owner Perms       Other Perms
+    -----------------------------------------------------------------------------------------------
+    CA Container        Org         Org           CRUD              CRUD              X
+    Pairing Container   Org         Org           CRUD              CRUD              X
+    Registration doc    Client      Org           C                 CP                C
+    Client document     Org         Client        C                 CP                C
+    Client document     Client      Client        CRUD              CRUD              R
+    CSR document        Client      Client        CP                CP                P (admin only?)
+    Certificate doc     Org         Client        C                 CP                X
