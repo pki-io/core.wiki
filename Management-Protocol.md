@@ -536,15 +536,15 @@ Description is roughly:
 
 Hmmm
 
-    What                Source      Owner         Source Perms      Owner Perms       Other Perms
-    -----------------------------------------------------------------------------------------------
-    CA Container        Org         Org           CRUD              CRUD              X
-    Pairing Container   Org         Org           CRUD              CRUD              X
-    Registration doc    Client      Org           C                 CP                C
-    Client document     Org         Client        C                 CP                C
-    Client document     Client      Client        CRUD              CRUD              R
-    CSR document        Client      Client        CP                CP                P (admin only?)
-    Certificate doc     Org         Client        C                 CP                X
+    What                Source      Owner         Source Perms      Owner Perms       Other Perms         Type
+    ---------------------------------------------------------------------------------------------------------------------
+    CA Container        Org         Org           CRUD              CRUD              X                   Private storage
+    Pairing Container   Org         Org           CRUD              CRUD              X                   Private storage
+    Registration doc    Client      Org           C                 CP                C                   Receive queue
+    Client document     Org         Client        C                 CP                C                   Receive queue
+    Client document     Client      Client        CRUD              CRUD              R                   Public storage
+    CSR document        Client      Client        CP                CP                P (admin only?)     ?????
+    Certificate doc     Org         Client        C                 CP                C                   Receive queue
 
 Perms: 
 
@@ -553,3 +553,5 @@ Perms:
 * U - Update
 * D - Delete
 * P - POP (atomic Read + Delete)
+
+CSR document is a bit funny. Client could put it on an Org queue, but it would need to be scoped to the client. If 100 clients all had 5 CSRs, then the admin queue would 500 items on it. The admin would need a way to know which document belonged to which client. Or the client could put it in some sort of queue belonging to the client, but then the Org would have to pop a CSR document off which would need to be an atomic read+delete. This would also need to be restricted to the Org as allowing any authenticated user to pop would result in a DoS. In fact, the best way of doing the authorisation is to have some sort of scoped queue for the Org.
