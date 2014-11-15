@@ -545,3 +545,11 @@ Hmmm
     Client document     Client      Client        CRUD              CRUD              R
     CSR document        Client      Client        CP                CP                P (admin only?)
     Certificate doc     Org         Client        C                 CP                X
+
+Perms: 
+
+* C - Create
+* R - Read
+* U - Update
+* D - Delete
+* P - POP (atomic Read + Delete)
