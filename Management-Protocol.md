@@ -516,3 +516,8 @@ Use the symmetric algorithm and inputs to decrypt the base64 decoded body:
 ## Sign CSRs
 
 ![Sign CSRs](https://raw.githubusercontent.com/wiki/pki-io/pki.io/images/sign_csrs.png)
+
+# Document flows
+
+![Document Flows](https://raw.githubusercontent.com/wiki/pki-io/pki.io/images/document_flows.png)
+
