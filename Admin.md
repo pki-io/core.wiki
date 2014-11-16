@@ -43,7 +43,7 @@ client
 api
   * status - check health/connectivity to configured API service
 
-# Classes
+# Objects
 
 ## Document
 
