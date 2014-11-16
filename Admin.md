@@ -1,0 +1,44 @@
+# Command Line Arguments
+
+admin (first vs subsequent admins?)
+  * init ENTITY - initialises admin. Creates basic config, generates keys etc.
+    * ENTITY - Entity ID the admin has control over
+  * revoke ID - revokes an admin's access but doesn't delete the admin
+    * ID - Admin ID
+
+entity
+  * new NAME - adds a new Entity
+    * NAME - Name of entity (e.g. Org)
+    * --offline - Private keys are to be stored offline
+    * --parent - Entity ID of parent (used to tier entities)
+  * remove ID - removes an Entity
+    * ID - Entity ID to remove
+
+ca
+  * new NAME - adds a CA (Sub-CA)
+    * NAME - Name/Subject of CA or Sub-CA
+    * --tags - List of tags the CA applies to
+    * --parent - CA ID of parent (tiered CAs)
+  * remove ID - removes a CA (Sub-CA)
+    * ID - CA ID to remove
+  * rotate ID - Regenerate keys and deploy CA to all clients
+    * ID - CA ID to rotate
+  * freeze ID - Prevent further actions on CA
+    * ID - CA ID to freeze
+  * revoke ID - Used in the event of a CA compromise
+    * ID - CA ID to revoke
+
+client
+  * new IP - adds a client
+    * --tags - List of tags to apply to agent
+  * remove ID - removes a client
+    * ID - Client ID to remove
+  * rotate ID - Regenerate client keys
+    * ID - Client ID to rotate
+  * freeze ID - Prevent further actions on client
+    * ID - Client ID to freeze
+  * revoke ID - Used in the event of a client compromise
+    * ID - Client ID to revoke
+
+api
+  * status - check health/connectivity to configured API service
