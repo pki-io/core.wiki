@@ -42,3 +42,32 @@ client
 
 api
   * status - check health/connectivity to configured API service
+
+# Classes
+
+## Document
+
+* PKI_IO::Document
+* PKI_IO::Document::CA < PKI_IO::Document
+* PKI_IO::Document::CAContainer < PKI_IO::Document
+* PKI_IO::Document::Pairing < PKI_IO::Document
+* PKI_IO::Document::PairingContainer < PKI_IO::Document
+* PKI_IO::Document::ClientRegistration < PKI_IO::Document
+* PKI_IO::Document::Client < PKI_IO::Document
+* PKI_IO::Document::CSR < PKI_IO::Document
+* PKI_IO::Document::Certificate < PKI_IO::Document
+
+## Entity
+
+* PKI_IO::Entity
+* PKI_IO::Entity::Admin < PKI_IO::Entity
+* PKI_IO::Entity::Client < PKI_IO::Entity
+* PKI_IO::Entity::CA < PKI_IO::Entity (e.g. Root, HR)
+* PKI_IO::Entity::Unit < PKI_IO::Entity (e.g. Root, Org, WebOps)
+
+## X.509
+
+* PKI_IO::X509
+* PKI_IO::X509::Certificate < PKI_IO::X509
+* PKI_IO::X509::CSR < PKI_IO::X509
+* PKI_IO::X509::CA < PKI_IO::X509
