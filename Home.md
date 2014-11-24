@@ -11,7 +11,6 @@
 
 Options for working together, communicating etc.
 
-* Trello - https://trello.com/b/SopVsLeb/pki-io
 * Google Groups - https://groups.google.com/forum/#!forum/pki_io
 * IRC - #pki.io on Freenode
 * This wiki
