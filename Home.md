@@ -1,8 +1,11 @@
 # Road Map
 
-1. Complete Design and Security Model documents
-2. Choose implementation language
-3. First release
+1. Admin CLI tool - offline mode. Manage X.509 locally, manual push to servers
+2. Admin CLI tool - agent-less push. Add in support for pushing over SSH
+2. Admin CLI tool/Basic agent - admin-driven push. Create sensitive files on remote server
+3. API/Admin CLI tool/Agent - admin-driven pull. Implement API and comms via API
+4. Admin service - required for fully automated service
+5. Additional modules (OSCP, CRL etc) - Can be done in parallel with above API work
 
 # Community / Development
 
