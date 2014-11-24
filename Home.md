@@ -117,8 +117,6 @@ Use external SCEP and OCSP services along with API plugins.
 ### Data formats?
 
 * JSON
-* YAML
-* Other?
 
 ### API service
 
@@ -134,15 +132,8 @@ Use external SCEP and OCSP services along with API plugins.
 
 Discussion around possible implementation languages.
 
-* Ruby
-* Python
-* Perl
-* Node/JS
-* Go
-* Rust
-* Other?
-
-
+* Client side - Go (http://golang.org)
+* API service - Python (http://www.python.org)
 
 # Alternatives
 
@@ -152,6 +143,7 @@ Pros and cons compared to alternatives? What do they do well, what can we do bet
 * Configuration Management (e.g. Puppet, Chef, Ansible, Salt)
 * Custom PKI
 * https://sslmate.com/
+* https://letsencrypt.org/
 
 # People
 
