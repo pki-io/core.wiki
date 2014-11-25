@@ -1,14 +1,16 @@
 # Road Map
 
-1. Complete Design and Security Model documents
-2. Choose implementation language
-3. First release
+1. Admin CLI tool - offline mode. Manage X.509 locally, manual push to servers
+2. Admin CLI tool - agent-less push. Add in support for pushing over SSH
+2. Admin CLI tool/Basic agent - admin-driven push. Create sensitive files on remote server
+3. API/Admin CLI tool/Agent - admin-driven pull. Implement API and comms via API
+4. Admin service - required for fully automated service
+5. Additional modules (OSCP, CRL etc) - Can be done in parallel with above API work
 
 # Community / Development
 
 Options for working together, communicating etc.
 
-* Trello - https://trello.com/b/SopVsLeb/pki-io
 * Google Groups - https://groups.google.com/forum/#!forum/pki_io
 * IRC - #pki.io on Freenode
 * This wiki
@@ -114,8 +116,6 @@ Use external SCEP and OCSP services along with API plugins.
 ### Data formats?
 
 * JSON
-* YAML
-* Other?
 
 ### API service
 
@@ -131,15 +131,8 @@ Use external SCEP and OCSP services along with API plugins.
 
 Discussion around possible implementation languages.
 
-* Ruby
-* Python
-* Perl
-* Node/JS
-* Go
-* Rust
-* Other?
-
-
+* Client side - Go (http://golang.org)
+* API service - Python (http://www.python.org)
 
 # Alternatives
 
@@ -149,6 +142,7 @@ Pros and cons compared to alternatives? What do they do well, what can we do bet
 * Configuration Management (e.g. Puppet, Chef, Ansible, Salt)
 * Custom PKI
 * https://sslmate.com/
+* https://letsencrypt.org/
 
 # People
 
