@@ -554,4 +554,33 @@ Perms:
 * D - Delete
 * P - POP (atomic Read + Delete)
 
-CSR document is a bit funny. Client could put it on an Org queue, but it would need to be scoped to the client. If 100 clients all had 5 CSRs, then the admin queue would 500 items on it. The admin would need a way to know which document belonged to which client. Or the client could put it in some sort of queue belonging to the client, but then the Org would have to pop a CSR document off which would need to be an atomic read+delete. This would also need to be restricted to the Org as allowing any authenticated user to pop would result in a DoS. In fact, the best way of doing the authorisation is to have some sort of scoped queue for the Org.
+CSR document is a bit funny. Client could put it on an Org queue, but it would need to be scoped to the client. If 100 clients all had 5 CSRs, then the admin queue would 500 items on it. The admin would need a way to know which document belonged to which client. Or the client could put it in some sort of queue belonging to the client, but then the Org would have to pop a CSR document off which would need to be an atomic read+delete. This would also need to be restricted to the Org as allowing any authenticated user to pop would result in a DoS. Admins would need to pop the message off the queue as they would be authorised to and it would mean that general items such as CSRs could be used by multiple Orgs.
+
+
+Multiple Orgs???????????????????? Different profiles...
+
+    [some org]
+    org_id = xxxxxxxxxxxxxxxxxxxxxxxxx
+    org_signing_key = /path/to/signing_key
+    org_encryption_key = /path/to/encryption_key
+
+    [another org]
+    org_id = yyyyyyyyyyyyyyyyyyyyyyy
+    org_signing_key = /path/to/other/signing_key
+    org_encryption_key = /path/to/other/encryption_key
+
+
+
+**Objects**
+
+* Entity (e.g. Root, Root CA, HR CA)
+* Admin (special type of entity)
+* Client (special type of entity)
+
+Rules: 
+
+* Admin can CRUD all objects
+* Client can only register itself (as type client)
+* Entity cannot perform CRUD on objects
+
+Tree structure? Each object has a parent and admins can CRUD on all objects at and below their level. So, Root admins can CRUD everything, but a WebOps admin would only be able to CRUD WebOps enttiy, CA and clients etc.
